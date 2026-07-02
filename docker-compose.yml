@@ -1,0 +1,52 @@
+
+services:
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+#    restart: always
+    ports:
+      - "8080:8080"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - eventhub-network
+
+  auth-service:
+    build:
+      context: ./auth-service
+#    restart: always
+    ports:
+      - "8081:8081"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - eventhub-network
+
+  notification-service:
+    build:
+      context: ./notification-service
+#    restart: always
+    ports:
+      - "8082:8082"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - eventhub-network
+
+  event-service:
+    build:
+      context: ./event-service
+#    restart: always
+    ports:
+      - "8083:8083"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - eventhub-network
+
+
+
+networks:
+  eventhub-network:
+    driver: bridge
